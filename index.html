@@ -625,3 +625,67 @@ print(ringkasan)</code></pre>
         "Setara " + pct.replace(".", ",") + "% dari kebutuhan TDEE harian Anda (" + currentTdee.toLocaleString("id-ID") + " kkal).";
     }
     document.getElementById("sportForm").addEventListener("submit", function(e) { e.preventDefault(); runSport(); });
+
+    // Unduh Dataset CSV
+    function downloadCSV() {
+      const header = "cabang_olahraga,intensitas,met,kalori_45_menit,kalori_60_menit\n";
+      const body = rowsData.map(function(r) {
+        return [
+          r.olahraga,
+          r.intensitas,
+          r.met.toFixed(1),
+          r.kalori45.replace(" kkal", ""),
+          r.kalori60.replace(" kkal", "")
+        ].join(",");
+      }).join("\n");
+
+      const blob = new Blob([header + body], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dataset_esprensi_kelompok10.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Unduh Log AI (.TXT)
+    function downloadLog() {
+      const logText = [
+        "LAMPIRAN LOG AI - ESPRENSI (KELOMPOK 10)",
+        "Mata Kuliah: Data Raya dan Pemrograman",
+        "=========================================",
+        "",
+        "1. Prompt: \"Buatkan index.html dengan grafik SVG mandiri, tabel filter, dan kalkulator kalori.\"",
+        "   Hasil & Verifikasi: Grafik tampil langsung tanpa bergantung library eksternal; data disesuaikan dengan hasil tim.",
+        "",
+        "2. Prompt: \"Buatkan kalkulator BMR/TDEE dan pembakaran kalori olahraga berbasis MET.\"",
+        "   Hasil & Verifikasi: Rumus Mifflin-St Jeor dan perhitungan MET diuji serta diverifikasi oleh anggota kelompok.",
+        "",
+        "3. Prompt: \"Perbaiki tampilan dashboard SVG agar tidak kosong di GitHub Pages serta lengkapi artikel & tabel.\"",
+        "   Hasil & Verifikasi: Ukuran SVG eksplisit ditambahkan agar selalu muncul di semua browser; pencarian tabel, simulasi lintas kalkulator, dan artikel ke-3 dilengkapi."
+      ].join("\n");
+
+      const blob = new Blob([logText], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "log_ai_esprensi_kelompok10.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Form Feedback
+    document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const status = document.getElementById("fbStatus");
+      status.style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
+```[cite: 1]
